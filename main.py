@@ -3,9 +3,10 @@ debug = {"programe":"main.py", "version": "1", "author": "Simaire"} #information
 
 import os   #import des library
 import json
-import time
 
 
+
+#Creation des fichier .temp (utile pour definire leur emplacement)
 libdata = {"path": os.path.dirname(__file__)}   #Création dun dictio partager entre toute les library
 if os.path.exists('lib/cache/') == False:
     os.mkdir("lib/cache/")
@@ -35,11 +36,11 @@ with open(os.path.join(os.path.dirname(__file__), 'api/cache/apidata.temp'), 'w'
     file.close()
 
 #import des lib custom
-import lib.game as game
-import lib.user as user
-import lib.db as db
-import lib.debug as debug
-import lib.data as data
+#import lib.game as game
+#import lib.user as user
+#import lib.db as db
+#import lib.debug as debug
+#import lib.data as data
 
 #game.clear()
 #game.load("game_exemple")
