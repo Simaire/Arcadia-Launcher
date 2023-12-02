@@ -36,8 +36,6 @@ with open(os.path.join(os.path.dirname(__file__), 'api/cache/apidata.temp'), 'w'
 
 #import des lib custom
 import lib.game as game
-import lib.save as save
-import lib.RSA as RSA
 import lib.user as user
 import lib.db as db
 import lib.debug as debug
@@ -54,4 +52,4 @@ import lib.data as data
 #RSA.newkey("/data/")
 #data.temp.new("test", "coucou")
 
-RSA.chiffre("test","test.bin", "data\key\pub_temp.pem")
+#RSA.chiffre("test","test.bin", "data\key\pub_temp.pem")

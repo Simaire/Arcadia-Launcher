@@ -73,8 +73,11 @@ class game():
         key = data + "/key/game.pem"
         tool.write(rsa.read(gamein,key,False), gameout,True)
     def liste():
-        return {"exit": "success", "data": [ f.split(".")[0] for f in [ f for f in os.listdir(game_file) if os.path.isfile(os.path.join(game_file,f)) ] if f.split('.')[-1] == "agf"]}
-                
+        try:
+            return {"exit": "success", "data": [ f.split(".")[0] for f in [ f for f in os.listdir(game_file) if os.path.isfile(os.path.join(game_file,f)) ] if f.split('.')[-1] == "agf"]}
+        except:
+            return {"exit": "error", "data": "null"}
+
 class temp():
     global temp_file, temp_pubkey
     temp_file = data+"system/temp/"
