@@ -36,8 +36,8 @@ class login():
                 currentuser.set(lib.db.users.find("cardid",id))
                 return({"exit": "sucsses","data": "null"})
             else:
-                currentuser.set({"name": "null","uuid": 1, "cardid": 0, "mail": "null"})
-                return(lib.db.users.find("cardid",id))
+                currentuser.set({"name": "null","uuid": 0, "cardid": 0, "mail": "null"})
+                return(debug.error.returne("3"))
         except:
             return(debug.error.returne("5"))
 
@@ -47,8 +47,8 @@ class login():
                 currentuser.set(lib.db.users.find("uuid",uuid))
                 return({"exit": "sucsses","data": "null"})
             else:
-                currentuser.set({"name": "null","uuid": 1, "cardid": 0, "mail": "null"})
-                return(lib.db.users.find("uuid",uuid))
+                currentuser.set({"name": "null","uuid": 0, "cardid": 0, "mail": "null"})
+                return(debug.error.returne("3"))
         except:
             return(debug.error.returne("5"))
 
@@ -63,14 +63,14 @@ class logout():
 class manager():
     def add(name: str,cardid: str,mail: str):
         if not len(lib.db.users.find("name",name)) == 0:
-            return("name alrady use")
+            return(debug.error.returne("14"))
         elif not len(lib.db.users.find("cardid",cardid)) == 0:
-            return("card alrady use")
+            return(debug.error.returne("15"))
         elif not len(lib.db.users.find("mail",mail)) == 0:
-            return("mail alrady use")
+            return(debug.error.returne("16"))
         elif len(lib.db.users.find("name",name)) == 0 and len(lib.db.users.find("cardid",cardid)) == 0 and len(lib.db.users.find("mail",mail)) == 0:
             try:
                 lib.db.users.add(name,cardid,mail)
-                return("sucsses")
+                return {"exit": "sucsses"}
             except:
-                return("error")
+                return(debug.error.returne("13"))

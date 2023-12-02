@@ -65,7 +65,7 @@ class tool():
         return(data)
 
 class game():
-    global game_file
+    global game_file, data
     game_file = data+"/game/"
     def read(name:str):
         gamein = game_file + name +".agf"
@@ -73,11 +73,9 @@ class game():
         key = data + "/key/game.pem"
         tool.write(rsa.read(gamein,key,False), gameout,True)
     def liste():
-        try:
-            return {"exit": "success", "data": [ f.split(".")[0] for f in [ f for f in os.listdir(game_file) if os.path.isfile(os.path.join(game_file,f)) ] if f.split('.')[-1] == "agf"]}
-        except:
-            return {"exit": "error", "data": "null"}
-
+        game_file = data+"/game/"
+        return {"exit": "success", "data": [ f.split(".")[0] for f in [ f for f in os.listdir(game_file) if os.path.isfile(os.path.join(game_file,f)) ] if f.split('.')[-1] == "agf"]}
+        
 class temp():
     global temp_file, temp_pubkey
     temp_file = data+"system/temp/"
@@ -124,4 +122,4 @@ class save():
 #game.read("game_exemple")
 #print(game.liste())
 #save.load("test")
-print(game.liste())
+#print(game.liste())
