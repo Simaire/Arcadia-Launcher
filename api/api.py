@@ -69,10 +69,7 @@ async def logout_user():
 
 @app.post("/user/register")
 async def register_user(name: str,cardid: str,mail: str):
-    #try:
     return(user.manager.add(name,cardid,mail))
-    #except:
-        #return {"exit": "error"}
 
 @app.delete("/user/remove")
 async def remove_user(uuid: str):
@@ -101,6 +98,10 @@ async def launch_game():
 @app.put("/game/close")
 async def close_game():
     return (game.close())
+
+@app.get("/game/liste")
+async def liste_game():
+    return (data.game.liste())
 
 @app.put("/save/save")
 async def save_save():

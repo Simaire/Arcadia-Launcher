@@ -50,21 +50,21 @@ class users():  #Coresspond a la bd utilisateur
     def find(type, data):   #Recuperé les information
         global con,cur
         if type == "name":  #Rechercher a partire du nom
-            data =  cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE name = ?",(data,),).fetchall()
+            dbdata =  cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE name = ?",(data,),).fetchall()
             if not len(data) == 0:
-                return({"exit": "success", "data": data})  #Requette a la db
+                return({"exit": "success", "data": dbdata})  #Requette a la db
             else:
                 return(debug.error.returne("3"))
         elif type == "uuid":    #Rechercher a partire de l'uuid
-            data = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE uuid = ?",(data,),).fetchall()
+            dbdata = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE uuid = ?",(data,),).fetchall()
             if not len(data) == 0:
-                return({"exit": "success", "data": data})  #Requette a la db
+                return({"exit": "success", "data": dbdata})  #Requette a la db
             else:
                 return(debug.error.returne("3"))
         elif type == "cardid":  #Rechercher a partire de cardid
-            data = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE cardid = ?",(data,),).fetchall()
+            dbdata = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE cardid = ?",(data,),).fetchall()
             if not len(data) == 0:
-                return({"exit": "success", "data": data})  #Requette a la db
+                return({"exit": "success", "data": dbdata})  #Requette a la db
             else:
                 return(debug.error.returne("3"))
         elif type == "mail":    #Rechercher a partire du mail
@@ -86,18 +86,18 @@ class users():  #Coresspond a la bd utilisateur
     def edit(uuid: str, type: str, data: str):   #Modifier les donner de l'utilisateur a partire de uuid
         global con,cur
         try:
-        if type == "name":  #Changer le nom
-            cur.execute("UPDATE users SET name = ? WHERE uuid = ?",(data, uuid),)   #Requette a la db
-            con.commit()
-            return({"exit": "sucsses", "data": "null"})
-        elif type == "mail":    #Changer le mail
-            cur.execute("UPDATE users SET mail = ? WHERE uuid = ?",(data, uuid),)   #Requette a la db
-            con.commit()
-            return({"exit": "sucsses", "data": "null"})
-        elif type == "cardid":  #Changer la carte
-            cur.execute("UPDATE users SET cardid = ? WHERE uuid = ?",(data, uuid),) #Requette a la db
-            con.commit()
-            return({"exit": "sucsses", "data": "null"})
+            if type == "name":  #Changer le nom
+                cur.execute("UPDATE users SET name = ? WHERE uuid = ?",(data, uuid),)   #Requette a la db
+                con.commit()
+                return({"exit": "sucsses", "data": "null"})
+            elif type == "mail":    #Changer le mail
+                cur.execute("UPDATE users SET mail = ? WHERE uuid = ?",(data, uuid),)   #Requette a la db
+                con.commit()
+                return({"exit": "sucsses", "data": "null"})
+            elif type == "cardid":  #Changer la carte
+                cur.execute("UPDATE users SET cardid = ? WHERE uuid = ?",(data, uuid),) #Requette a la db
+                con.commit()
+                return({"exit": "sucsses", "data": "null"})
         except:
             return(debug.error.returne("8"))
 

@@ -33,7 +33,7 @@ class login():
     def card(id: str):
         try:
             if not lib.db.users.find("cardid",id)["exit"] == "error":
-                currentuser.set(lib.db.users.find("cardid",id))
+                currentuser.set(lib.db.users.find("cardid",id)["data"])
                 return({"exit": "sucsses","data": "null"})
             else:
                 currentuser.set({"name": "null","uuid": 0, "cardid": 0, "mail": "null"})
