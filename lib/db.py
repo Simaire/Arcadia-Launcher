@@ -31,13 +31,16 @@ def close():    #Fermer la db ouverte actuellement
         pass
 
 class users():  #Coresspond a la bd utilisateur
+    global con,cur
     close() #Fermer la base de donner deja ouverte
     open("data/db/users.db")   #Ouvrire la bonne bd
     
-    if cur.execute("SELECT name FROM sqlite_master").fetchone() is None or not "users" in cur.execute("SELECT name FROM sqlite_master").fetchone(): #Verifier si la bd existe
-        cur.execute("CREATE TABLE users(name, uuid, cardid, mail, insdate)")     #Crée la table utilisateur (si elle nexiste pas)
+    #if cur.execute("SELECT name FROM sqlite_master").fetchone() is None or not "users" in cur.execute("SELECT name FROM sqlite_master").fetchone(): #Verifier si la bd existe
+    #    cur.execute("CREATE TABLE users(name, uuid, cardid, mail, insdate)")     #Crée la table utilisateur (si elle nexiste pas)
+    cur.execute("CREATE TABLE IF NOT EXISTS users(name, uuid, cardid, mail, insdate)")
 
     def add(name,cardid,mail):    #Ajouter des donner dans la db (aucune verif)
+        global con,cur
         uuid = tools.other.uuid(name)
         insdate = tools.other.date()
     
@@ -45,48 +48,69 @@ class users():  #Coresspond a la bd utilisateur
         con.commit()    #Confirmation
     
     def find(type, data):   #Recuperé les information
-        try:
-            if type == "name":  #Rechercher a partire du nom
-                return({"exit": "success", "data": cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE name = ?",(data,),).fetchall()})   #Requette a la db
-            elif type == "uuid":    #Rechercher a partire de l'uuid
-                return({"exit": "success", "data": cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE uuid = ?",(data,),).fetchall()})   #Requette a la db
-            elif type == "cardid":  #Rechercher a partire de cardid
-                return({"exit": "success", "data": cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE cardid = ?",(data,),).fetchall()}) #Requette a la db
-            elif type == "mail":    #Rechercher a partire du mail
-                return({"exit": "success", "data": cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE mail = ?",(data,),).fetchall()})   #Requette a la db
-            elif type == "insdate": #Rechercher a partire de la date de creation
-                return({"exit": "success", "data": cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE insdate = ?",(data,),).fetchall()})    #Requette a la db
-            else:   #en cas de type invalid
-                return(debug.error.returne("2"))
-        except:
-            return(debug.error.returne("3"))
+        global con,cur
+        if type == "name":  #Rechercher a partire du nom
+            data =  cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE name = ?",(data,),).fetchall()
+            if not len(data) == 0:
+                return({"exit": "success", "data": data})  #Requette a la db
+            else:
+                return(debug.error.returne("3"))
+        elif type == "uuid":    #Rechercher a partire de l'uuid
+            data = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE uuid = ?",(data,),).fetchall()
+            if not len(data) == 0:
+                return({"exit": "success", "data": data})  #Requette a la db
+            else:
+                return(debug.error.returne("3"))
+        elif type == "cardid":  #Rechercher a partire de cardid
+            data = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE cardid = ?",(data,),).fetchall()
+            if not len(data) == 0:
+                return({"exit": "success", "data": data})  #Requette a la db
+            else:
+                return(debug.error.returne("3"))
+        elif type == "mail":    #Rechercher a partire du mail
+            data = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE mail = ?",(data,),).fetchall()
+            if not len(data) == 0:
+                return({"exit": "success", "data": data})  #Requette a la db
+            else:
+                return(debug.error.returne("3"))
+        elif type == "insdate": #Rechercher a partire de la date de creation
+            data = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE insdate = ?",(data,),).fetchall()
+            if not len(data) == 0:
+                return({"exit": "success", "data": data})  #Requette a la db
+            else:
+                return(debug.error.returne("3"))
+        else:   #en cas de type invalid
+            return(debug.error.returne("2"))
+
         
     def edit(uuid: str, type: str, data: str):   #Modifier les donner de l'utilisateur a partire de uuid
+        global con,cur
         try:
-            if type == "name":  #Changer le nom
-                cur.execute("UPDATE users SET name = ? WHERE uuid = ?",(data, uuid),)   #Requette a la db
-                con.commit()
-                return({"exit": "sucsses", "data": "null"})
-            elif type == "mail":    #Changer le mail
-                cur.execute("UPDATE users SET mail = ? WHERE uuid = ?",(data, uuid),)   #Requette a la db
-                con.commit()
-                return({"exit": "sucsses", "data": "null"})
-            elif type == "cardid":  #Changer la carte
-                cur.execute("UPDATE users SET cardid = ? WHERE uuid = ?",(data, uuid),) #Requette a la db
-                con.commit()
-                return({"exit": "sucsses", "data": "null"})
+        if type == "name":  #Changer le nom
+            cur.execute("UPDATE users SET name = ? WHERE uuid = ?",(data, uuid),)   #Requette a la db
+            con.commit()
+            return({"exit": "sucsses", "data": "null"})
+        elif type == "mail":    #Changer le mail
+            cur.execute("UPDATE users SET mail = ? WHERE uuid = ?",(data, uuid),)   #Requette a la db
+            con.commit()
+            return({"exit": "sucsses", "data": "null"})
+        elif type == "cardid":  #Changer la carte
+            cur.execute("UPDATE users SET cardid = ? WHERE uuid = ?",(data, uuid),) #Requette a la db
+            con.commit()
+            return({"exit": "sucsses", "data": "null"})
         except:
             return(debug.error.returne("8"))
 
     def remove(uuid: str):   #Suprimer un ellement de la db, Uniquement a partire de uuid (pour eviter toute erreur)
-        try:
+        global con,cur
+        if not users.find("uuid", uuid)["exit"] == "error":
             cur.execute("DELETE FROM users WHERE uuid=?",(uuid,),)  #Supresion de lelement
-            con.commit
+            con.commit()
             return({"exit": "sucsses", "data": "null"})
-        except:
+        else:
             return(debug.error.returne("7"))
 
-class game():
+'''class game():
     close()
     open("data/db/game.db")
     
@@ -117,4 +141,5 @@ class game():
         cur.execute("DELETE FROM game WHERE uuid=?",(uuid,),)
         con.commit
         
-#game.add("test","testou")
+
+'''

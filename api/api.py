@@ -69,10 +69,10 @@ async def logout_user():
 
 @app.post("/user/register")
 async def register_user(name: str,cardid: str,mail: str):
-    try:
-        return {"exit": user.manager.add(name,cardid,mail)}
-    except:
-        return {"exit": "error"}
+    #try:
+    return(user.manager.add(name,cardid,mail))
+    #except:
+        #return {"exit": "error"}
 
 @app.delete("/user/remove")
 async def remove_user(uuid: str):
