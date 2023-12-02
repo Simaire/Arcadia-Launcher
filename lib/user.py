@@ -62,13 +62,13 @@ class logout():
 
 class manager():
     def add(name: str,cardid: str,mail: str):
-        if not len(lib.db.users.find("name",name)) == 0:
+        if not lib.db.users.find("name",name)["exit"] == "error":
             return(debug.error.returne("14"))
-        elif not len(lib.db.users.find("cardid",cardid)) == 0:
+        elif not lib.db.users.find("cardid",cardid)["exit"] == "error":
             return(debug.error.returne("15"))
-        elif not len(lib.db.users.find("mail",mail)) == 0:
+        elif not lib.db.users.find("mail",mail)["exit"] == "error":
             return(debug.error.returne("16"))
-        elif len(lib.db.users.find("name",name)) == 0 and len(lib.db.users.find("cardid",cardid)) == 0 and len(lib.db.users.find("mail",mail)) == 0:
+        elif lib.db.users.find("name",name)["exit"] == "error" and lib.db.users.find("cardid",cardid)["exit"] == "error" and lib.db.users.find("mail",mail)["exit"] == "error":
             try:
                 lib.db.users.add(name,cardid,mail)
                 return {"exit": "sucsses"}
