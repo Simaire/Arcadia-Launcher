@@ -13,6 +13,7 @@ import lib.db as db
 import lib.game as game
 import lib.tools as tools
 import lib.user as user
+import lib.data as data
 
 class error:
     def returne(code: str):
@@ -34,10 +35,10 @@ class version:
             return(db.debug["version"])
         elif lib == "debug":
             return(debug["version"])
+        elif lib == "data":
+            return(data.debug["version"])
         elif lib == "game":
             return(game.debug["version"])
-        #elif lib == "rsa":
-        #    return(RSA.debug["version"])
         elif lib == "tools":
             return(tools.debug["version"])
         elif lib == "user":
