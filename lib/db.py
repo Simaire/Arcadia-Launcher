@@ -49,33 +49,34 @@ class users():  #Coresspond a la bd utilisateur
     
     def find(type, data):   #Recuperé les information
         global con,cur
+        dbdata=""
         if type == "name":  #Rechercher a partire du nom
             dbdata =  cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE name = ?",(data,),).fetchall()
-            if not len(data) == 0:
+            if not len(dbdata) == 0:
                 return({"exit": "success", "data": dbdata})  #Requette a la db
             else:
                 return(debug.error.returne("3"))
         elif type == "uuid":    #Rechercher a partire de l'uuid
             dbdata = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE uuid = ?",(data,),).fetchall()
-            if not len(data) == 0:
+            if not len(dbdata) == 0:
                 return({"exit": "success", "data": dbdata})  #Requette a la db
             else:
                 return(debug.error.returne("3"))
         elif type == "cardid":  #Rechercher a partire de cardid
             dbdata = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE cardid = ?",(data,),).fetchall()
-            if not len(data) == 0:
+            if not len(dbdata) == 0:
                 return({"exit": "success", "data": dbdata})  #Requette a la db
             else:
                 return(debug.error.returne("3"))
         elif type == "mail":    #Rechercher a partire du mail
             data = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE mail = ?",(data,),).fetchall()
-            if not len(data) == 0:
+            if not len(dbdata) == 0:
                 return({"exit": "success", "data": data})  #Requette a la db
             else:
                 return(debug.error.returne("3"))
         elif type == "insdate": #Rechercher a partire de la date de creation
             data = cur.execute("SELECT name, uuid, cardid, mail, insdate FROM users WHERE insdate = ?",(data,),).fetchall()
-            if not len(data) == 0:
+            if not len(dbdata) == 0:
                 return({"exit": "success", "data": data})  #Requette a la db
             else:
                 return(debug.error.returne("3"))

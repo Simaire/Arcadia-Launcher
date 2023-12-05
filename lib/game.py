@@ -49,11 +49,19 @@ def load(name: str):
         currentgame.set(cg)
         return({"exit": "sucsses", "data": "null"})
     except:
-        return(debug.error.returne("10"))
+           return(debug.error.returne("10"))
 
 def launch():
     try:
-        import game.curent.lunch
+        import game.curent.index
+        game.curent.lunch.start()
+        return({"exit": "sucsses", "data": "null"})
+    except:
+         return(debug.error.returne("11"))
+    
+def info():
+    try:
+        import game.curent.info
         game.curent.lunch.start()
         return({"exit": "sucsses", "data": "null"})
     except:

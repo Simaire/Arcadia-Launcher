@@ -66,8 +66,8 @@ class tool():
 
 class game():
     global game_file, data
-    game_file = data+"/game/"
     def read(name:str):
+        game_file = data+"/game/"
         gamein = game_file + name +".agf"
         gameout = libdata["path"] + "/game/curent/index.py"
         key = data + "/key/game.pem"
