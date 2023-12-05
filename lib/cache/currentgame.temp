@@ -1,4 +1,8 @@
 {
-    "name": "null",
-    "uuid": 0
+    "data": {
+        "name": "null",
+        "uuid": 0
+    },
+    "exit": "success",
+    "name": "nulos"
 }
