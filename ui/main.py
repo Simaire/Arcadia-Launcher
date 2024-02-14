@@ -295,7 +295,7 @@ while not fenetre_principale.stop:
         id_card="derniere_ligne_du_csv"
         if "API.est_une_carte_deja_enregistrée(id_card)":
             print("API.se_connecte(id_card)")#uniquement si tu tiens les logs des connections dans ton a.pi sinon c'est pas important. oui mais avec pyton log()
-            namePlayer = requests.get("http://127.0.0.1:8000/user/find/cardid?data="+str(id_card)).json()["data"]
+            namePlayer = requests.get("http://127.0.0.1:8000/user/find/cardid?data="+str(id_card)).json()["data"] #arevoir
             fenetre_principale.afficher_selecteur()
         else :
             fenetre_principale.afficher_clavier()
@@ -347,8 +347,8 @@ while not fenetre_principale.stop:
             elif event.key == pygame.K_s:  
                 fenetre_principale.afficher_selecteur()
             elif event.key == pygame.K_m :
-                if requests.get("http://127.0.0.1:8000/game/curent").json()["data"]["name"] == "null":
-                    print("API.arreter_le_jeu()")
+                if not requests.get("http://127.0.0.1:8000/game/curent").json()["data"]["name"] == "null":
+                    requests.put("http://127.0.0.1:8000/game/close")
                     fenetre_principale.afficher_selecteur
                 else:
                     print(requests.get("http://127.0.0.1:8000/user/logout").json()["exit"])
