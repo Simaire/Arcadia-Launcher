@@ -29,6 +29,12 @@ class FenetrePrincipale:#creation de la classe qui correspond a la fenetre ouver
         self.stop=False
         self.contenu = 0
         self.overlay = 0
+        self.clavierAZERTY = [
+                ["a", "z", "e", "r", "t", "y", "u", "i", "o", "p"],
+                ["q", "s", "d", "f", "g", "h", "j", "k", "l", "m"],
+                ["w", "x", "c", "v", "b", "n","-","_", "@", "."]
+            ]
+        self.caracteresSPECIAUX = []
         self.demarrer_thread() #demarrage du thread et ouverture de la fenetre
          
     def mettre_a_jour(self):#actualisation
@@ -80,8 +86,9 @@ class FenetrePrincipale:#creation de la classe qui correspond a la fenetre ouver
         largeur_ligne = 70  
         pygame.draw.rect(surface, bleu, (300, 200, 500, largeur_ligne))
     
-    def afficher_clavier(self,event, index):
+    def afficher_clavier(self):
         self.contenu=3
+        global index
         WHITE = (255, 255, 255)
         BLACK = (0, 0, 0)
         GRAY = (200, 200, 200)
@@ -104,70 +111,58 @@ class FenetrePrincipale:#creation de la classe qui correspond a la fenetre ouver
 
         def draw_text_box(x, y, width, height, color):
             pygame.draw.rect(self.fenetre, color, (x, y, width, height), 2)
-        
+
         def main():
-            clavier_azerty = [
-                ["a", "z", "e", "r", "t", "y", "u", "i", "o", "p"],
-                ["q", "s", "d", "f", "g", "h", "j", "k", "l", "m"],
-                ["w", "x", "c", "v", "b", "n",
-                "-","_", "@", "."]
-            ]
+            
 
             
             
 
             shift_active = False
 
+            
             shift_button_rect = (10, (self.param['hauteur'] - SHIFT_BUTTON_HEIGHT) // 2 - 5, SHIFT_BUTTON_WIDTH, SHIFT_BUTTON_HEIGHT)
-            shift_button = ("Shift", shift_button_rect)
+            shift_text = "Shift"
+            shift_button = (shift_text, shift_button_rect)
+            buttons = []
             buttons.append(shift_button)
+            fenetre_principale.caracteresSPECIAUX.append(shift_button)
 
-            for k in range(len(clavier_azerty)):
-                for i in range(len(clavier_azerty[k])):
+            for k in range(len(self.clavierAZERTY)):
+                for i in range(len(self.clavierAZERTY[k])):
                     x = i * (BUTTON_WIDTH + BUTTON_SPACING) + SHIFT_BUTTON_WIDTH + 20
-                    y = k * (BUTTON_HEIGHT + BUTTON_SPACING) + (self.param['hauteur'] - (len(clavier_azerty) * (BUTTON_HEIGHT + BUTTON_SPACING))) // 2
+                    y = k * (BUTTON_HEIGHT + BUTTON_SPACING) + (self.param['hauteur'] - (len(self.clavierAZERTY) * (BUTTON_HEIGHT + BUTTON_SPACING))) // 2
                     rect = (x, y, BUTTON_WIDTH, BUTTON_HEIGHT)
-                    button_text = clavier_azerty[k][i].upper() if shift_active else clavier_azerty[k][i]
+                    button_text = self.clavierAZERTY[k][i].upper() if shift_active else self.clavierAZERTY[k][i]
                     button = (button_text, rect)
                     buttons.append(button)
 
-            input_text = ""
 
             # Symbole ←
             backspace_symbol = "↤"
             backspace_rect = (self.param['largeur'] - 110, (self.param['hauteur'] - 180) // 2, 90, 50)
             buttons.append((backspace_symbol, backspace_rect))
+            fenetre_principale.caracteresSPECIAUX.append((backspace_symbol, backspace_rect))
 
             enter_symbol = "↲"
             enter_rect = (self.param['largeur'] - 110, (self.param['hauteur'] - 60) // 2, 90, 110)
             buttons.append((enter_symbol, enter_rect))
+            fenetre_principale.caracteresSPECIAUX.append((enter_symbol, enter_rect))
 
-            def naviguer_boutons(tab):
-                index_x = 0
-                index_y = 0
-                index = tab[index_y][index_x]
-                if event.key == pygame.K_z:
-                    index_y = index_y+1
-                elif event.key == pygame.K_q:
-                    index_x = index_x - 1
-                elif event.key == pygame.K_s:
-                    index_y = index_y - 1
-                elif event.key == pygame.K_d:
-                    index_x = index_x + 1
 
-                return index
                     
 
 
             max_input_length = 8
             self.fenetre.fill(WHITE)
             # Afficher la zone de texte
-            draw_text_box((self.param['largeur'] - 300) // 2, 45, 300, 35, GRAY)
-            draw_button(input_text, ((self.param['largeur'] - 290) // 2, 55, 290, 20), WHITE)
+            draw_button(input_text, (self.param['largeur']//2-100, (50), 200, 200), GRAY)
 
             # Afficher les boutons
             for button_text, rect in buttons:
-                if button == buttons[index]:
+                if button_text == self.clavierAZERTY[index[1]][index[0]] :
+                    draw_button(button_text, rect, YELLOW)
+                if button_text == self.caracteresSPECIAUX[index[1]][index[0]]:
                     draw_button(button_text, rect, YELLOW)
                 else:
                     draw_button(button_text, rect, GRAY)
@@ -265,7 +260,7 @@ param = {'hauteur':800,'largeur':800}#définition des parametres de la fenetre
 fenetre_principale = FenetrePrincipale(param)#ouverture de la fenetre
 #variable pour gerer l'incativité
 derniereAction = time.time()
-font = pygame.font.Font('PixelifySans-VariableFont_wght.ttf', 36)
+font = pygame.font.Font('/media/dahus/CL_/aracadia local/PixelifySans-VariableFont_wght.ttf', 36)
 namePlayer=""
 
 
@@ -278,9 +273,12 @@ selected_index = 0
 selected_game = None
 
 #variables clavier
-index_x = 0
-index_y = 0
-buttons = []
+global index, input_text
+
+index = [0,0]
+input_text = ""
+
+
 #index = buttons[index_y][index_x]
 #programme principal qui gere le lancement des différentes algorythme du frontend.
 
@@ -305,21 +303,35 @@ while not fenetre_principale.stop:
         if fenetre_principale.overlay == 1:
             fenetre_principale.overlay=0
         if fenetre_principale.contenu == 3:
-            if event.key == pygame.K_z:
-                index_y = (index_y+1)%3
-            elif event.key == pygame.K_q:
-                index_x = (index_x - 1)%10
-            elif event.key == pygame.K_s:
-                index_y = (index_y - 1)%3
-            elif event.key == pygame.K_d:
-                index_x = (index_x + 1)%10
-            fenetre_principale.afficher_clavier(index)
-            if event.key == pygame.K_KP_ENTER:
-                input_text = input_text + index
-            if "le joueur valide son nom" :
-                print("API.create_nouvel_uttilisateur(id_card,input_text)")
-                print("API.se_connecte(id_card)")#uniquement si tu tiens les logs des connections dans ton a.pi sinon c'est pas important.
-                fenetre_principale.afficher_selecteur()
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_z:
+                    index[1] = (index[1]-1)%3
+                    fenetre_principale.afficher_clavier()
+                elif event.key == pygame.K_q:
+                    index[0] = (index[0] - 1)%10
+                    if index[0] == -1:
+                        
+                        fenetre_principale.afficher_clavier()
+                elif event.key == pygame.K_s:
+                    index[1] = (index[1] + 1)%3
+                    fenetre_principale.afficher_clavier()
+                elif event.key == pygame.K_d:
+                    index[0] = (index[0] + 1)%10
+                    if index[0] == 11:
+                        if index[1] == 1:
+                            
+                            fenetre_principale.afficher_clavier()
+                if event.key == pygame.K_RETURN: 
+                    if len(input_text)<8:
+                        input_text = input_text + fenetre_principale.clavierAZERTY[index[1]][index[0]]
+                        fenetre_principale.afficher_clavier()
+                print(index)
+                print(fenetre_principale.clavierAZERTY[index[1]][index[0]])
+                print(input_text)
+            # if "le joueur valide son nom" :
+            #     print("API.create_nouvel_uttilisateur(id_card,input_text)")
+            #     print("API.se_connecte(id_card)")#uniquement si tu tiens les logs des connections dans ton api sinon c'est pas important.
+            #     fenetre_principale.afficher_selecteur()
 
         elif fenetre_principale.contenu == 4:
             if event.type == pygame.KEYDOWN:
@@ -336,24 +348,15 @@ while not fenetre_principale.stop:
             fenetre_principale.arreter_thread()
 
         elif event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_z:
-                fenetre_principale.afficher_croix()
             #elif event.key == pygame.K_q:
             #    fenetre_principale.arreter_thread()
-            elif event.key == pygame.K_a:  
-                fenetre_principale.afficher_rien()
-            elif event.key == pygame.K_p:  
-                fenetre_principale.afficher_clavier()
-            elif event.key == pygame.K_s:  
-                fenetre_principale.afficher_selecteur()
-            elif event.key == pygame.K_m :
+            if event.key == pygame.K_m :
                 if not requests.get("http://127.0.0.1:8000/game/curent").json()["data"]["name"] == "null":
                     requests.put("http://127.0.0.1:8000/game/close")
                     fenetre_principale.afficher_selecteur
                 else:
                     print(requests.get("http://127.0.0.1:8000/user/logout").json()["exit"])
                     fenetre_principale.afficher_veille()
-
 
 # Fermez pygame et quittez le programme
 pygame.quit()
