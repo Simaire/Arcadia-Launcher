@@ -260,7 +260,7 @@ param = {'hauteur':800,'largeur':800}#définition des parametres de la fenetre
 fenetre_principale = FenetrePrincipale(param)#ouverture de la fenetre
 #variable pour gerer l'incativité
 derniereAction = time.time()
-font = pygame.font.Font('/media/dahus/CL_/aracadia local/PixelifySans-VariableFont_wght.ttf', 36)
+font = pygame.font.Font('ui/asset\PixelifySans-VariableFont_wght.ttf', 36)
 namePlayer=""
 
 
