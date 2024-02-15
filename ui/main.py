@@ -173,16 +173,16 @@ class FenetrePrincipale:#creation de la classe qui correspond a la fenetre ouver
         self.contenu = 4
         
         # Chemin vers l'image de fond
-        background_image_path = "frontEnd/reste/code des mates/menu/6.jpg"  # Remplacez par le chemin de votre image
+        background_image_path = "ui/asset\image_menu/6.jpg"  # Remplacez par le chemin de votre image
         background_image = pygame.image.load(background_image_path)
         background_image = pygame.transform.scale(background_image, (self.param["largeur"], self.param["hauteur"]))
         # Chemins vers les images des jeux (remplacez-les par les chemins réels de vos images)
         game_images = [
-            "frontEnd/reste/code des mates/menu/1.jpeg",
-            "frontEnd/reste/code des mates/menu/2.jpeg",
-            "frontEnd/reste/code des mates/menu/3.jpeg",
-            "frontEnd/reste/code des mates/menu/4.jpeg",
-            "frontEnd/reste/code des mates/menu/1.jpeg"
+            "ui/asset\image_menu/1.jpeg",
+            "ui/asset\image_menu/2.jpeg",
+            "ui/asset\image_menu/3.jpeg",
+            "ui/asset\image_menu/4.jpeg",
+            "ui/asset\image_menu/1.jpeg"
         ]
         # Chargement des images
         game_images_surfaces = []
@@ -252,7 +252,7 @@ class FenetrePrincipale:#creation de la classe qui correspond a la fenetre ouver
 
     def afficher_veille(self):
         self.contenu=2
-        print("ecran de veille, veuillez passer la carte")
+        
         self.fenetre.fill("black")
 
     
@@ -278,22 +278,35 @@ global index, input_text
 index = [0,0]
 input_text = ""
 
+def lire_fichier_json(nom_fichier, elements_deja_lus):
+    try:
+        with open(nom_fichier, 'r') as fichier:
+            data = json.load(fichier)
+            for element in data:
+                if element not in elements_deja_lus:
+                    return element
+    except FileNotFoundError:
+        print("Le fichier spécifié n'a pas été trouvé.")
+        return None
+    return None
 
-#index = buttons[index_y][index_x]
+elements_deja_lus = []  # Liste des éléments déjà lus
+
 #programme principal qui gere le lancement des différentes algorythme du frontend.
 
 fenetre_principale.afficher_veille()
 while not fenetre_principale.stop:
-
+    nouvel_element = lire_fichier_json("data/rfid_tag\data.json", elements_deja_lus)    
     if (time.time() - derniereAction) >= 5:
         fenetre_principale.afficher_deco()
         derniereAction = time.time()
 
-    if "new_line_in_tkt_of_card " and fenetre_principale.contenu==2:
-        id_card="derniere_ligne_du_csv"
+    if nouvel_element and fenetre_principale.contenu==2:
+        id_card=nouvel_element
+        elements_deja_lus.append(nouvel_element)
         if "API.est_une_carte_deja_enregistrée(id_card)":
             print("API.se_connecte(id_card)")#uniquement si tu tiens les logs des connections dans ton a.pi sinon c'est pas important. oui mais avec pyton log()
-            namePlayer = requests.get("http://127.0.0.1:8000/user/find/cardid?data="+str(id_card)).json()["data"] #arevoir
+            namePlayer = requests.get("http://127.0.0.1:8000/user/find/cardid?data="+str(id_card)).json() #arevoir
             fenetre_principale.afficher_selecteur()
         else :
             fenetre_principale.afficher_clavier()
